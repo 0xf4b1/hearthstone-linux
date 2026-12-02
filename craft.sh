@@ -142,7 +142,7 @@ check_unity() {
     if [[ "$UNITY_VER" = "$UNITY_INSTALLED" ]]; then
         # Unity files are present already in case of updating
         [ -d "MonoBleedingEdge" ] && mv MonoBleedingEdge Bin/Hearthstone_Data
-        return
+        return 0
     fi
 
     warn "Update required."
@@ -231,6 +231,7 @@ create_compatibility_files() {
     cp stubs/CoreFoundation.so $TARGET_PATH/Bin/Hearthstone_Data/Plugins/System/Library/Frameworks/CoreFoundation.framework
     cp stubs/libOSXWindowManagement.so $TARGET_PATH/Bin/Hearthstone_Data/Plugins
     cp stubs/libblz_commerce_sdk_plugin.so $TARGET_PATH/Bin/Hearthstone_Data/Plugins
+    cp stubs/libNativeApiMac.so "$TARGET_PATH/Bin/Hearthstone_Data/Plugins/"
 
     # The game P/Invokes CoreFoundation via the macOS absolute path, which Mono
     # can't find on Linux. Map it to the stub.
